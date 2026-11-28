@@ -4,7 +4,7 @@
         "version": "PLCN_v1",
         "update_url": null
     },
-    "exported_at": "2026-11-22T08:21:41+00:00",
+    "exported_at": "2026-11-28T20:48:21+00:00",
     "name": "Barotrauma",
     "author": "admin@softwarenoob.com",
     "uuid": "740f7f4f-ce3d-4a06-a6c4-e2737488988d",
@@ -132,6 +132,20 @@
         },
         {
             "sort": 8,
+            "name": "Steam API Key",
+            "description": "Your own Steam Web API key - required to download, add, remove or apply mods in the Workshop tab (the panel's key only allows browsing, not downloads). Get one free at https://steamcommunity.com/dev/apikey.",
+            "env_variable": "STEAM_API_KEY",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": [
+                "nullable",
+                "string",
+                "max:64"
+            ]
+        },
+        {
+            "sort": 9,
             "name": "[System] Steam Workshop App ID",
             "description": "Steam app the Barotrauma Workshop items belong to.",
             "env_variable": "WORKSHOP_APPID",
@@ -145,7 +159,7 @@
             ]
         },
         {
-            "sort": 9,
+            "sort": 10,
             "name": "[System] Workshop Mods Variable",
             "description": "Tells the Steam Workshop tab which variable holds the mod list.",
             "env_variable": "WORKSHOP_MODS_VARIABLE",
