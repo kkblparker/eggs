@@ -48,7 +48,7 @@ A failed download only prints a warning; the server still starts.
 3. Re-import the egg into the panel.
 4. Reinstall existing servers to get the new script. Reinstalling keeps saves and worlds.
 
-`upstream/` holds the unmodified community eggs the build starts from. To pick up upstream fixes, replace them and rebuild.
+`upstream/` holds the unmodified community eggs the build starts from, named `*.json.orig` so the panel's egg repository list doesn't offer them for import. To pick up upstream fixes, replace them (keeping the `.orig` name) and rebuild.
 
 ## Tested (2026-11-22, throwaway containers on wing1)
 

@@ -76,7 +76,7 @@ def workshop_vars(appid, game):
 
 
 def load(name):
-    return json.loads((HERE / "upstream" / name).read_text(encoding="utf-8"))
+    return json.loads((HERE / "upstream" / (name + ".orig")).read_text(encoding="utf-8"))
 
 
 def to_plcn(egg):
