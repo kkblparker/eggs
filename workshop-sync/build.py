@@ -144,7 +144,7 @@ egg["variables"] += [
     var("Max Players", "MAX_PLAYERS", "16", "required|integer|between:1,32", "Maximum number of players."),
     var("Public", "PUBLIC", "1", "required|boolean", "Show the server in the public server browser."),
 ] + workshop_vars("602960", "Barotrauma")
-finish(egg, "740f7f4f-ce3d-4a06-a6c4-e2737488988d", "barotrauma/egg-barotrauma.json")
+finish(egg, "6e62a340-28c8-4850-80f2-c7426e3bd2d8", "barotrauma/egg-barotrauma.json")
 
 # --- Starbound ------------------------------------------------------------------
 egg = load("egg-starbound.json")
@@ -173,4 +173,4 @@ files["storage/starbound_server.config"]["find"].update({
     "queryServerPort": "{{server.build.default.port}}",
 })
 egg["config"]["files"] = json.dumps(files, indent=4)
-finish(egg, "bd58ca59-f9d8-472a-be18-74a1df211024", "starbound/egg-starbound.json")
+finish(egg, "bc9e2e7d-8f6d-4c53-ab92-8fc4eb6d1054", "starbound/egg-starbound.json")

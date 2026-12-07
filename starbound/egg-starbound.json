@@ -4,10 +4,10 @@
         "version": "PLCN_v1",
         "update_url": "https://raw.githubusercontent.com/kkblparker/eggs/main/starbound/egg-starbound.json"
     },
-    "exported_at": "2026-12-07T04:22:17+00:00",
+    "exported_at": "2026-12-07T04:31:28+00:00",
     "name": "Starbound",
     "author": "parker@parkervcp.com",
-    "uuid": "bd58ca59-f9d8-472a-be18-74a1df211024",
+    "uuid": "bc9e2e7d-8f6d-4c53-ab92-8fc4eb6d1054",
     "description": "Starbound dedicated server. NightHowl build: Steam Workshop tab (mods download on start). Needs a Steam account that owns Starbound to install/update the game (admin-only variables); Workshop mods download anonymously. Players must have the same mods subscribed to join.",
     "tags": [
         "steamcmd"
