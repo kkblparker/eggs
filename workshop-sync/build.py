@@ -108,6 +108,8 @@ def finish(egg, uuid, out):
         features.append("steam_workshop")
     egg["features"] = features
     to_plcn(egg)
+    # Lets the panel's egg "Update" button pull new versions straight from this repo.
+    egg["meta"]["update_url"] = f"https://raw.githubusercontent.com/kkblparker/eggs/main/{out}"
     out = HERE.parent / out
     out.parent.mkdir(exist_ok=True)
     out.write_text(json.dumps(egg, indent=4, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -158,5 +160,17 @@ install = egg["scripts"]["installation"]["script"].replace("\r\n", "\n")
 start = install.index("## use Worksop content")
 install = install[:start].rstrip() + "\n" + WRITE_SCRIPT
 egg["scripts"]["installation"]["script"] = install
-egg["variables"] = [v for v in egg["variables"] if v["env_variable"] != "WORKSHOP"] + workshop_vars("211820", "Starbound")
+egg["variables"] = [v for v in egg["variables"] if v["env_variable"] != "WORKSHOP"] + workshop_vars("211820", "Starbound") + [
+    var("Player Query Protocol", "SERVER_QUERY_PROTOCOL", "source", "required|string|in:source",
+        "Hidden: tells the panel's Player Count extension to ask this server for its player list "
+        "(Steam/Source query on the game port).", viewable=False, editable=False),
+]
+# Starbound's built-in Steam (A2S) query server, on the game port number (UDP), so the panel can
+# show online players. Off by default in the game.
+files = json.loads(egg["config"]["files"])
+files["storage/starbound_server.config"]["find"].update({
+    "runQueryServer": "true",
+    "queryServerPort": "{{server.build.default.port}}",
+})
+egg["config"]["files"] = json.dumps(files, indent=4)
 finish(egg, "bd58ca59-f9d8-472a-be18-74a1df211024", "starbound/egg-starbound.json")
