@@ -422,20 +422,6 @@
                 "required",
                 "string"
             ]
-        },
-        {
-            "sort": 31,
-            "name": "Steam API Key",
-            "description": "Your own Steam Web API key for searching the Workshop. This panel does not have a shared/default key configured, so this is required to use the Workshop. Get one free at https://steamcommunity.com/dev/apikey.",
-            "env_variable": "STEAM_API_KEY",
-            "default_value": "",
-            "user_viewable": true,
-            "user_editable": true,
-            "secret": true,
-            "rules": [
-                "required",
-                "string"
-            ]
         }
     ]
 }

@@ -59,14 +59,9 @@ def workshop_vars(appid, game):
             f"Managed by the Steam Workshop tab - use that instead of editing this. "
             f"Mods are downloaded and enabled every time the server starts.",
         ),
-        var(
-            "Steam API Key",
-            "STEAM_API_KEY",
-            "",
-            "nullable|string|max:64",
-            "Your own Steam Web API key - required to download, add, remove or apply mods in the Workshop tab "
-            "(the panel's key only allows browsing, not downloads). Get one free at https://steamcommunity.com/dev/apikey.",
-        ),
+        # No STEAM_API_KEY / STEAM_ID variables: since Steam Workshop 2.0/2.1 the owner's key and
+        # Steam ID live in the Workshop tab's Steam Account box (key encrypted, never passed to the
+        # game server).
         var("[System] Steam Workshop App ID", "WORKSHOP_APPID", appid, "required|string|in:" + appid,
             f"Steam app the {game} Workshop items belong to.", False, False),
         var("[System] Workshop Mods Variable", "WORKSHOP_MODS_VARIABLE", "WORKSHOP_MODS",

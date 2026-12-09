@@ -4,7 +4,7 @@
         "version": "PLCN_v1",
         "update_url": "https://raw.githubusercontent.com/kkblparker/eggs/main/starbound/egg-starbound.json"
     },
-    "exported_at": "2026-12-07T04:31:28+00:00",
+    "exported_at": "2026-12-09T20:14:34+00:00",
     "name": "Starbound",
     "author": "parker@parkervcp.com",
     "uuid": "bc9e2e7d-8f6d-4c53-ab92-8fc4eb6d1054",
@@ -115,20 +115,6 @@
         },
         {
             "sort": 7,
-            "name": "Steam API Key",
-            "description": "Your own Steam Web API key - required to download, add, remove or apply mods in the Workshop tab (the panel's key only allows browsing, not downloads). Get one free at https://steamcommunity.com/dev/apikey.",
-            "env_variable": "STEAM_API_KEY",
-            "default_value": "",
-            "user_viewable": true,
-            "user_editable": true,
-            "rules": [
-                "nullable",
-                "string",
-                "max:64"
-            ]
-        },
-        {
-            "sort": 8,
             "name": "[System] Steam Workshop App ID",
             "description": "Steam app the Starbound Workshop items belong to.",
             "env_variable": "WORKSHOP_APPID",
@@ -142,7 +128,7 @@
             ]
         },
         {
-            "sort": 9,
+            "sort": 8,
             "name": "[System] Workshop Mods Variable",
             "description": "Tells the Steam Workshop tab which variable holds the mod list.",
             "env_variable": "WORKSHOP_MODS_VARIABLE",
@@ -156,7 +142,7 @@
             ]
         },
         {
-            "sort": 10,
+            "sort": 9,
             "name": "Player Query Protocol",
             "description": "Hidden: tells the panel's Player Count extension to ask this server for its player list (Steam/Source query on the game port).",
             "env_variable": "SERVER_QUERY_PROTOCOL",
