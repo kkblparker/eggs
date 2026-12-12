@@ -9,6 +9,8 @@
 #   barotrauma : LocalMods/ws_<id> -> the downloaded item, and the
 #                <regularpackages> list in config_player.xml (in list order).
 #                Packages that aren't ws_* (manually uploaded mods) are kept.
+#                Paid DLC uploaded to DLC/<name>/ (filelist.xml inside) is
+#                enabled automatically, listed before the mods.
 #   starbound  : mods/ws_<id>_<n>.pak -> each .pak in the downloaded item.
 #
 # Anything this script added earlier but is no longer in the list is removed
@@ -101,21 +103,37 @@ barotrauma)
 
     NEW_LINES=""
     for p in "${ENABLED[@]}"; do NEW_LINES+="      <package path=\"${p}\" />"$'\n'; done
-    export NEW_LINES
 
-    # Rewrite only the <regularpackages> block: keep non-ws_ entries, drop old ws_
-    # entries, append the current list in order. Entries are handled per element,
-    # not per line (the game writes some elements with one attribute per line).
-    # Handles a self-closing or missing block.
+    # Paid DLC (e.g. Home & Harbor): the customer uploads their own copy from
+    # <Steam>/steamapps/common/Barotrauma/DLC/<name>/ to DLC/<name>/ here. The
+    # game only loads it if it's listed, so every DLC/*/filelist.xml is enabled
+    # (first, before any mods) and DLC entries whose folder is gone are dropped.
+    DLC_LINES=""
+    dlc_count=0
+    for f in DLC/*/filelist.xml; do
+        [ -f "$f" ] || continue
+        DLC_LINES+="      <package path=\"$(printf '%s' "$f" | sed -e 's/&/\&amp;/g' -e 's/"/\&quot;/g')\" />"$'\n'
+        dlc_count=$((dlc_count + 1))
+        log "DLC enabled: $(basename "$(dirname "$f")")"
+    done
+    export NEW_LINES DLC_LINES
+
+    # Rewrite only the <regularpackages> block: DLC first, then the non-ws_
+    # entries (manually uploaded mods) as they were, then the Workshop list in
+    # order. Old ws_ and DLC/ entries are dropped and re-added. Entries are
+    # handled per element, not per line (the game writes some elements with one
+    # attribute per line). Handles a self-closing or missing block.
     awk '
-        BEGIN { add = ENVIRON["NEW_LINES"]; done = 0; inblk = 0; buf = "" }
-        function emit() { if (!done) { printf "%s", add; done = 1 } }
+        BEGIN { dlc = ENVIRON["DLC_LINES"]; add = ENVIRON["NEW_LINES"]; done = 0; inblk = 0; buf = "" }
+        function emit() { if (!done) { printf "%s%s", dlc, add; done = 1 } }
         function flush(   n, parts, i, elem) {
+            printf "%s", dlc; dlc = ""
             n = split(buf, parts, "<package")
             for (i = 2; i <= n; i++) {
                 elem = "<package" parts[i]
                 sub(/[ \t\r\n]+$/, "", elem)
                 if (elem ~ /LocalMods\/ws_[0-9]+\//) continue
+                if (elem ~ /path="DLC\//) continue
                 print "      " elem
             }
             buf = ""
@@ -132,7 +150,7 @@ barotrauma)
         }
         { print }
     ' "$CFG" > "${CFG}.tmp" && mv "${CFG}.tmp" "$CFG"
-    log "${#ENABLED[@]} Workshop mod(s) enabled"
+    log "${#ENABLED[@]} Workshop mod(s) and ${dlc_count} DLC enabled"
     ;;
 
 starbound)

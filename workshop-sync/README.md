@@ -41,6 +41,16 @@ A failed download only prints a warning; the server still starts.
 - Workshop mods don't need that account.
 - Players need the same mods subscribed to join.
 
+**Barotrauma paid DLC (Home & Harbor)**
+- The customer uploads their own `Steam/steamapps/common/Barotrauma/DLC/<name>/` folder to `DLC/<name>/` on the server (with `filelist.xml` directly inside).
+- On every start the sync script puts each `DLC/*/filelist.xml` first in `<regularpackages>` and drops DLC entries whose folder is gone. Verified on a live server 2026-12-11 (`[HomeAndHarborServer] DLC loaded`).
+
+**Vintage Story** (`../vintage-story/egg-vintage-story.json`, from `pelican-eggs/games-standalone`)
+- Not a Steam game. The Mods tab is the panel extension `dev.kkblparker.vintagestoryworkshop` (egg feature `vintagestory_workshop`); it puts mod `.zip` files in `data/Mods`.
+- The startup command runs [`nighthowl-vintagestory.sh`](nighthowl-vintagestory.sh) (written by the install script). It passes name, password, public listing, whitelist, max players and port with `--withconfig` on every start, escaped for the server's single-quoted JSON.
+- A dedicated server's default whitelist mode only lets whitelisted players join, so the egg's Whitelist switch sets `On`/`Off` explicitly (default Off).
+- One port, TCP and UDP. 1.22+ needs the Dotnet 10 image.
+
 ## Changing things
 
 1. Edit `nighthowl-workshop.sh` or `build.py`.
