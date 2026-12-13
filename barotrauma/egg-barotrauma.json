@@ -4,7 +4,7 @@
         "version": "PLCN_v1",
         "update_url": "https://raw.githubusercontent.com/kkblparker/eggs/main/barotrauma/egg-barotrauma.json"
     },
-    "exported_at": "2026-12-12T23:16:12+00:00",
+    "exported_at": "2026-12-13T00:22:20+00:00",
     "name": "Barotrauma",
     "author": "admin@softwarenoob.com",
     "uuid": "6e62a340-28c8-4850-80f2-c7426e3bd2d8",
@@ -14,7 +14,9 @@
     ],
     "features": [
         "steam_disk_space",
-        "steam_workshop"
+        "steam_workshop",
+        "steam_workshop_collections",
+        "barotrauma_settings"
     ],
     "docker_images": {
         "ghcr.io/parkervcp/steamcmd:debian": "ghcr.io/parkervcp/steamcmd:debian"

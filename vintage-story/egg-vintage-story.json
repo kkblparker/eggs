@@ -4,7 +4,7 @@
         "version": "PLCN_v1",
         "update_url": "https://raw.githubusercontent.com/kkblparker/eggs/main/vintage-story/egg-vintage-story.json"
     },
-    "exported_at": "2026-12-12T23:16:12+00:00",
+    "exported_at": "2026-12-13T00:22:20+00:00",
     "name": "Vintage Story",
     "author": "mail@wuffy.eu",
     "description": "Vintage Story dedicated server. NightHowl build: Mods tab (mods.vintagestory.at), server name / password / public listing / whitelist from the panel, and the panel's assigned port (one port, TCP + UDP). Version 1.22+ needs the Dotnet 10 image.",
@@ -157,5 +157,5 @@
             ]
         }
     ],
-    "uuid": "9b743b6e-9967-455c-97b8-c0e285a53536"
+    "uuid": "42cad904-576c-4306-97d2-6f327c29ebf1"
 }
