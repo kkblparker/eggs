@@ -143,7 +143,14 @@ egg["variables"] += [
         "Leave empty for no password."),
     var("Max Players", "MAX_PLAYERS", "16", "required|integer|between:1,32", "Maximum number of players."),
     var("Public", "PUBLIC", "1", "required|boolean", "Show the server in the public server browser."),
-] + workshop_vars("602960", "Barotrauma")
+] + workshop_vars("602960", "Barotrauma") + [
+    var("Player Query Protocol", "SERVER_QUERY_PROTOCOL", "source", "required|string|in:source",
+        "Hidden: tells the panel's Player Count extension to ask this server for its player list "
+        "(Steam/Source query).", viewable=False, editable=False),
+    var("Player Query Port Offset", "SERVER_QUERY_PORT_OFFSET", "1", "required|integer|in:1",
+        "Hidden: the query port is the game port + 1, matching -queryport in the startup command.",
+        viewable=False, editable=False),
+]
 finish(egg, "6e62a340-28c8-4850-80f2-c7426e3bd2d8", "barotrauma/egg-barotrauma.json",
        ["steam_workshop", "steam_workshop_collections", "barotrauma_settings"])
 

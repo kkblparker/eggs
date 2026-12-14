@@ -4,7 +4,7 @@
         "version": "PLCN_v1",
         "update_url": "https://raw.githubusercontent.com/kkblparker/eggs/main/barotrauma/egg-barotrauma.json"
     },
-    "exported_at": "2026-12-13T00:22:20+00:00",
+    "exported_at": "2026-12-14T11:01:19+00:00",
     "name": "Barotrauma",
     "author": "admin@softwarenoob.com",
     "uuid": "6e62a340-28c8-4850-80f2-c7426e3bd2d8",
@@ -158,6 +158,34 @@
                 "required",
                 "string",
                 "in:WORKSHOP_MODS"
+            ]
+        },
+        {
+            "sort": 10,
+            "name": "Player Query Protocol",
+            "description": "Hidden: tells the panel's Player Count extension to ask this server for its player list (Steam/Source query).",
+            "env_variable": "SERVER_QUERY_PROTOCOL",
+            "default_value": "source",
+            "user_viewable": false,
+            "user_editable": false,
+            "rules": [
+                "required",
+                "string",
+                "in:source"
+            ]
+        },
+        {
+            "sort": 11,
+            "name": "Player Query Port Offset",
+            "description": "Hidden: the query port is the game port + 1, matching -queryport in the startup command.",
+            "env_variable": "SERVER_QUERY_PORT_OFFSET",
+            "default_value": "1",
+            "user_viewable": false,
+            "user_editable": false,
+            "rules": [
+                "required",
+                "integer",
+                "in:1"
             ]
         }
     ]
